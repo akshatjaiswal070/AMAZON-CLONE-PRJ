@@ -25,3 +25,7 @@ test('product price sorting', () => {
   assert.equal(items[0].priceCents,3);
 });
 
+test('product rating sorting', () => {
+  assert.equal(lib.sortByRating([{rating:{stars:2}},{rating:{stars:5}}])[0].rating.stars,5);
+});
+
