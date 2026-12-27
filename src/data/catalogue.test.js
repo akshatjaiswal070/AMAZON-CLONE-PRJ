@@ -19,3 +19,9 @@ test('product rating filters', () => {
   assert.equal(lib.filterByRating([{rating:{stars:4}},{rating:{stars:2}}],4).length,1);
 });
 
+test('product price sorting', () => {
+  const items = [{priceCents:3},{priceCents:1}];
+  assert.equal(lib.sortByPrice(items)[0].priceCents,1);
+  assert.equal(items[0].priceCents,3);
+});
+
