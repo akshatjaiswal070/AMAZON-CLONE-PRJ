@@ -24,3 +24,8 @@ export function sortByPrice(products, descending = false) {
   return [...products].sort((a,b) => descending ? b.priceCents-a.priceCents : a.priceCents-b.priceCents);
 }
 
+
+export function sortByRating(products) {
+  return [...products].sort((a,b) => (b.rating?.stars ?? 0)-(a.rating?.stars ?? 0));
+}
+
