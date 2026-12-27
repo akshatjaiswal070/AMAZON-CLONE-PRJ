@@ -15,3 +15,7 @@ test('product price filters', () => {
   assert.deepEqual(lib.filterByPrice([{priceCents:100},{priceCents:200}],100,150),[{priceCents:100}]);
 });
 
+test('product rating filters', () => {
+  assert.equal(lib.filterByRating([{rating:{stars:4}},{rating:{stars:2}}],4).length,1);
+});
+
