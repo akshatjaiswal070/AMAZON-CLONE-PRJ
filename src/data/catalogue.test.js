@@ -29,3 +29,7 @@ test('product rating sorting', () => {
   assert.equal(lib.sortByRating([{rating:{stars:2}},{rating:{stars:5}}])[0].rating.stars,5);
 });
 
+test('product keyword listing', () => {
+  assert.deepEqual(lib.listKeywords([{keywords:['b','a']},{keywords:['a']}]),['a','b']);
+});
+
