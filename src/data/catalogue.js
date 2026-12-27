@@ -19,3 +19,8 @@ export function filterByRating(products, minimum = 0) {
   return products.filter(product => (product.rating?.stars ?? 0) >= minimum);
 }
 
+
+export function sortByPrice(products, descending = false) {
+  return [...products].sort((a,b) => descending ? b.priceCents-a.priceCents : a.priceCents-b.priceCents);
+}
+
