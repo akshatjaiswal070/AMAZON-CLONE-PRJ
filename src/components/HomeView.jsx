@@ -1,4 +1,5 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { browseProducts } from '../data/catalogue';
 import { products } from '../data/products';
 import ProductCard from './ProductCard';
 
@@ -22,19 +23,8 @@ export default function HomeView({ search, setSearch, onNavigate }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Filter products for the search view
-  const filteredProducts = products.filter((product) => {
-    if (!search) return true;
-    const query = search.toLowerCase().trim();
-    
-    // Match name or keywords
-    const matchesName = product.name.toLowerCase().includes(query);
-    const matchesKeywords = product.keywords && product.keywords.some((kw) => 
-      kw.toLowerCase().includes(query)
-    );
-    
-    return matchesName || matchesKeywords;
-  });
+  const [sort, setSort] = useState('default');
+  const filteredProducts = browseProducts(products, search, sort);
 
   // If a search query is active, display the interactive product grid
   if (search) {
@@ -45,6 +35,13 @@ export default function HomeView({ search, setSearch, onNavigate }) {
             <h2 className="text-xl font-bold text-gray-800">
               Search Results for "{search}"
             </h2>
+            <select aria-label="Sort products" value={sort} onChange={event => setSort(event.target.value)}
+              className="ml-4 rounded border bg-white px-2 py-1 text-sm">
+              <option value="default">Recommended</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="rating">Highest rated</option>
+            </select>
             <button
               onClick={() => setSearch('')}
               className="text-[#007185] hover:text-[#c45500] hover:underline font-semibold cursor-pointer"
