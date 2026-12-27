@@ -37,3 +37,8 @@ test('product keyword filtering', () => {
   assert.equal(lib.filterByKeyword([{keywords:['Sports']},{keywords:[]}],'sports').length,1);
 });
 
+test('product price ranges', () => {
+  assert.equal(lib.getPriceRange([]),null);
+  assert.deepEqual(lib.getPriceRange([{priceCents:5},{priceCents:10}]),{min:5,max:10});
+});
+
