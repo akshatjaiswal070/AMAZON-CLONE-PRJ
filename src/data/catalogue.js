@@ -34,3 +34,9 @@ export function listKeywords(products) {
   return [...new Set(products.flatMap(product => product.keywords ?? []))].sort();
 }
 
+
+export function filterByKeyword(products, keyword) {
+  const term = String(keyword ?? '').trim().toLowerCase();
+  return term ? products.filter(p => (p.keywords ?? []).some(k => k.toLowerCase() === term)) : [...products];
+}
+
