@@ -42,3 +42,8 @@ test('product price ranges', () => {
   assert.deepEqual(lib.getPriceRange([{priceCents:5},{priceCents:10}]),{min:5,max:10});
 });
 
+test('catalogue browsing options', () => {
+  const products = [{name:'Hat A',priceCents:20},{name:'Hat B',priceCents:10},{name:'Shoes',priceCents:1}];
+  assert.deepEqual(lib.browseProducts(products,'hat','price-low').map(p=>p.name),['Hat B','Hat A']);
+});
+
