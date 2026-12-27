@@ -9,3 +9,8 @@ export function searchProducts(products, query = '') {
   return products.filter(product => matchesProduct(product, query));
 }
 
+
+export function filterByPrice(products, min = 0, max = Infinity) {
+  return products.filter(product => product.priceCents >= min && product.priceCents <= max);
+}
+
