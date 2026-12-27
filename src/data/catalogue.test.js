@@ -33,3 +33,7 @@ test('product keyword listing', () => {
   assert.deepEqual(lib.listKeywords([{keywords:['b','a']},{keywords:['a']}]),['a','b']);
 });
 
+test('product keyword filtering', () => {
+  assert.equal(lib.filterByKeyword([{keywords:['Sports']},{keywords:[]}],'sports').length,1);
+});
+
