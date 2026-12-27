@@ -47,3 +47,12 @@ export function getPriceRange(products) {
   return { min: Math.min(...prices), max: Math.max(...prices) };
 }
 
+
+export function browseProducts(products, query = '', sort = 'default') {
+  const result = searchProducts(products, query);
+  if (sort === 'price-low') return sortByPrice(result);
+  if (sort === 'price-high') return sortByPrice(result, true);
+  if (sort === 'rating') return sortByRating(result);
+  return result;
+}
+
