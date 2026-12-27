@@ -40,3 +40,10 @@ export function filterByKeyword(products, keyword) {
   return term ? products.filter(p => (p.keywords ?? []).some(k => k.toLowerCase() === term)) : [...products];
 }
 
+
+export function getPriceRange(products) {
+  if (!products.length) return null;
+  const prices = products.map(product => product.priceCents);
+  return { min: Math.min(...prices), max: Math.max(...prices) };
+}
+
