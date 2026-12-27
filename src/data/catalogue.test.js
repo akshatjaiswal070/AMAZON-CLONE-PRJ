@@ -11,3 +11,7 @@ test('product search', () => {
   assert.deepEqual(lib.searchProducts([{name:'Hat'},{name:'Shoes'}],'hat'),[{name:'Hat'}]);
 });
 
+test('product price filters', () => {
+  assert.deepEqual(lib.filterByPrice([{priceCents:100},{priceCents:200}],100,150),[{priceCents:100}]);
+});
+
