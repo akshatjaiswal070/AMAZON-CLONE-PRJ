@@ -14,3 +14,8 @@ export function filterByPrice(products, min = 0, max = Infinity) {
   return products.filter(product => product.priceCents >= min && product.priceCents <= max);
 }
 
+
+export function filterByRating(products, minimum = 0) {
+  return products.filter(product => (product.rating?.stars ?? 0) >= minimum);
+}
+
