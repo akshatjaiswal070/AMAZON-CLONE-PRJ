@@ -4,3 +4,8 @@ export function matchesProduct(product, query = '') {
   return [product.name, ...(product.keywords ?? [])].some(value => String(value ?? '').toLowerCase().includes(term));
 }
 
+
+export function searchProducts(products, query = '') {
+  return products.filter(product => matchesProduct(product, query));
+}
+
