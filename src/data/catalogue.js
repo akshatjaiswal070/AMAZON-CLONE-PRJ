@@ -29,3 +29,8 @@ export function sortByRating(products) {
   return [...products].sort((a,b) => (b.rating?.stars ?? 0)-(a.rating?.stars ?? 0));
 }
 
+
+export function listKeywords(products) {
+  return [...new Set(products.flatMap(product => product.keywords ?? []))].sort();
+}
+
